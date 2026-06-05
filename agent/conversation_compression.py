@@ -479,6 +479,10 @@ def compress_context(
         agent.session_id or "none", _pre_msg_count, len(compressed),
         f"{_compressed_est:,}",
     )
+    agent._emit_status(
+        f"✅ Context compressed: {_pre_msg_count} → {len(compressed)} messages "
+        f"(~{_compressed_est:,} tokens)."
+    )
     return compressed, new_system_prompt
 
 
